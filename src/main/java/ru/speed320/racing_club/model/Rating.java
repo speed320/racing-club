@@ -1,5 +1,8 @@
 package ru.speed320.racing_club.model;
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -7,6 +10,8 @@ import lombok.NoArgsConstructor;
 import java.time.LocalTime;
 
 @Data
+@JsonIgnoreProperties({"hibernateLazyInitializer","handler"})
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 @Entity
 @NoArgsConstructor
 @Table(name = "rating")
@@ -29,4 +34,11 @@ public class Rating {
 
     @Column(name = "racer_time", nullable = false)
     private LocalTime racerTime;
+
+    @PrePersist @PreUpdate
+    private void syncId() {
+        if (id == null) id = new RatingId();
+        id.setRacerId(racer != null ? racer.getId() : null);
+        id.setRaceId(race  != null ? race.getId()  : null);
+    }
 }
