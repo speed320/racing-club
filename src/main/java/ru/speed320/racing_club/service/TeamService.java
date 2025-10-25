@@ -33,7 +33,7 @@ public class TeamService {
         e.setCity(patch.getCity());
         e.setManagerName(patch.getManagerName());
         e.setContactInfo(patch.getContactInfo());
-        return e; // JPA dirty checking
+        return e;
     }
 
     public void delete(Long id) { teams.deleteById(id); }

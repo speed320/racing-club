@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.speed320.racing_club.model.Employee;
 import ru.speed320.racing_club.model.Racer;
-import ru.speed320.racing_club.model.User;
+import ru.speed320.racing_club.model.AppUser;
 import ru.speed320.racing_club.repository.EmployeeRepository;
 import ru.speed320.racing_club.repository.RacerRepository;
 import ru.speed320.racing_club.repository.UserRepository;
@@ -22,20 +22,20 @@ public class UserService {
     private final EmployeeRepository employees;
 
     @Transactional(readOnly = true)
-    public List<User> list() { return users.findAll(); }
+    public List<AppUser> list() { return users.findAll(); }
 
     @Transactional(readOnly = true)
-    public User get(Long id) {
+    public AppUser get(Long id) {
         return users.findById(id).orElseThrow(() -> new EntityNotFoundException("User " + id + " not found"));
     }
 
-    public User create(User body) {
+    public AppUser create(AppUser body) {
         resolveLinks(body);
         return users.save(body);
     }
 
-    public User update(Long id, User patch) {
-        User e = get(id);
+    public AppUser update(Long id, AppUser patch) {
+        AppUser e = get(id);
         e.setEmail(patch.getEmail());
         if (patch.getPassword() != null) e.setPassword(patch.getPassword());
         e.setRole(patch.getRole());
@@ -52,7 +52,7 @@ public class UserService {
 
     public void delete(Long id) { users.deleteById(id); }
 
-    private void resolveLinks(User u) {
+    private void resolveLinks(AppUser u) {
         u.setRacer(resolveRacerRef(u.getRacer()));
         u.setEmployee(resolveEmployeeRef(u.getEmployee()));
     }
